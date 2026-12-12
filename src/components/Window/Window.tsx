@@ -120,11 +120,9 @@ export default function Window({
         DIRS.map((d) => (
           <div
             key={d}
-            className={`resize resize -${d}`}
+            className={`resize resize-${d}`}
             onPointerDown={startResize(d)}
-          >
-            {" "}
-          </div>
+          ></div>
         ))}
     </div>
   );
