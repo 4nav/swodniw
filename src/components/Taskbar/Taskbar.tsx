@@ -3,17 +3,18 @@ import { Volume2, Wifi } from "lucide-react";
 import { useDesktop } from "../../store/desktopStore";
 import { appMeta } from "../../apps/registry";
 import "./Taskbar.css";
+import StartMenu from "../StartMenu/StartMenu";
 
 function Clock() {
   const [now, setNow] = useState(() => new Date());
   useEffect(() => {
-    const t = setInterval(() => setNow(new Date()), 100);
+    const t = setInterval(() => setNow(new Date()), 1000);
     return () => clearInterval(t);
   }, []);
 
   return (
     <span className="tray-clock">
-      {now.toLocaleDateString([], { hour: "numeric", minute: "2-digit" })}
+      {now.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}
     </span>
   );
 }
@@ -22,11 +23,19 @@ export default function Taskbar() {
   const windows = useDesktop((s) => s.windows);
   const focusedId = useDesktop((s) => s.focusedId);
   const toggle = useDesktop((s) => s.toggleFromTaskbar);
+  const startOpen = useDesktop((s) => s.startOpen);
+  const setStartOpen = useDesktop((s) => s.setStartOpen);
 
   return (
     <div className="taskbar">
-      <button className="start-button">
+      <StartMenu />
+
+      <button
+        className={`start-button${startOpen ? " open" : ""}`}
+        onClick={() => setStartOpen(!startOpen)}
+      >
         <span className="start-flag">
+          <i />
           <i />
           <i />
           <i />

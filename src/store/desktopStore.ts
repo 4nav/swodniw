@@ -31,6 +31,8 @@ interface DesktopState {
   windows: WindowState[];
   focusedId: string | null;
   nextZ: number;
+  startOpen: boolean;
+  setStartOpen: (open: boolean) => void;
 
   open: (appId: AppId, opts?: OpenOptions) => string;
   close: (id: string) => void;
@@ -58,7 +60,7 @@ export const useDesktop = create<DesktopState>((set, get) => {
     windows: [],
     focusedId: null,
     nextZ: 1,
-
+    startOpen: false,
     open: (appId, opts = {}) => {
       const id = crypto.randomUUID();
       const offset = (get().windows.length % 8) * 28;
@@ -114,5 +116,6 @@ export const useDesktop = create<DesktopState>((set, get) => {
 
     setBounds: (id, bounds) => patch(id, bounds),
     setTitle: (id, title) => patch(id, { title }),
+    setStartOpen: (open) => set({ startOpen: open }),
   };
 });

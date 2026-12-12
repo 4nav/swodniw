@@ -1,0 +1,155 @@
+.start-menu {
+  position: absolute;
+  left: 0;
+  bottom: 100%;
+  width: 380px;
+  display: flex;
+  flex-direction: column;
+  font:
+    11px Tahoma,
+    sans-serif;
+  background: #fff;
+  border: 1px solid #0a3fa8;
+  border-radius: 8px 8px 0 0;
+  box-shadow: 2px -2px 8px rgba(0, 0, 0, 0.4);
+  transform-origin: 0 100%;
+  animation: sm-pop 100ms ease-out;
+}
+
+@keyframes sm-pop {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.sm-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 54px;
+  padding: 0 10px;
+  color: #fff;
+  font:
+    bold 15px "Trebuchet MS",
+    Tahoma,
+    sans-serif;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+  border-radius: 7px 7px 0 0;
+  border-bottom: 2px solid #f6a53b;
+  background: linear-gradient(180deg, #1868ce 0%, #2a7adc 50%, #1b6cd3 100%);
+}
+
+.sm-avatar {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  color: #1b4fa6;
+  background: #d9e6f9;
+  border: 2px solid #fff;
+  border-radius: 4px;
+}
+
+.sm-body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 320px;
+}
+
+.sm-left,
+.sm-right {
+  display: flex;
+  flex-direction: column;
+  padding: 6px 4px;
+}
+.sm-left {
+  background: #fff;
+}
+.sm-right {
+  background: #d3e5fa;
+  border-left: 1px solid #95bdee;
+}
+
+.sm-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 6px 8px;
+  font: inherit;
+  text-align: left;
+  color: #000;
+  background: none;
+  border: none;
+  cursor: default;
+}
+.sm-item svg {
+  flex: none;
+}
+.sm-item:hover {
+  color: #fff;
+  background: #316ac5;
+}
+.sm-right .sm-item {
+  font-weight: bold;
+  color: #00136b;
+}
+.sm-right .sm-item:hover {
+  color: #fff;
+}
+
+.sm-spacer {
+  flex: 1;
+  min-height: 40px;
+}
+.sm-all {
+  justify-content: space-between;
+  font-weight: bold;
+  border-top: 1px solid #d6d6d6;
+}
+.sm-sep {
+  margin: 6px 4px;
+  border: none;
+  border-top: 1px solid #9fbbe6;
+}
+
+.sm-flyout {
+  position: absolute;
+  left: 100%;
+  bottom: 36px;
+  min-width: 190px;
+  padding: 2px;
+  background: #fff;
+  border: 1px solid #7f9db9;
+  box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.4);
+}
+
+.sm-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+  padding: 6px 10px;
+  background: linear-gradient(180deg, #4282d6 0%, #3a76cf 100%);
+  border-top: 1px solid #2c5fc2;
+}
+
+.sm-foot-btn {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 6px;
+  font: inherit;
+
+  color: #fff;
+  background: none;
+  border: none;
+  border-radius: 3px;
+  cursor: default;
+}
+.sm-foot-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
