@@ -9,3 +9,12 @@ body,
   overflow: hidden;
   font-family: Tahoma, sans-serif;
 }
+.window-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+.window-layer .window {
+  pointer-events: auto;
+}
