@@ -1,4 +1,5 @@
 .explorer {
+  position: relative;
   height: 100%;
   display: flex;
   flex-direction: column;
@@ -69,16 +70,31 @@
   border-color: #c00;
 }
 
+.ex-address .ex-search {
+  flex: none;
+  width: 130px;
+}
+
 .ex-files {
   flex: 1;
   min-height: 0;
   overflow: auto;
+}
+
+.ex-files.icons {
   display: grid;
   grid-template-columns: repeat(auto-fill, 84px);
   grid-auto-rows: min-content;
   align-content: start;
   gap: 6px;
   padding: 8px;
+}
+
+.ex-files.list {
+  display: flex;
+  flex-flow: column wrap;
+  align-content: flex-start;
+  padding: 6px;
 }
 
 .ex-empty {
@@ -97,21 +113,34 @@
   user-select: none;
 }
 
-.ex-item svg {
-  flex: none;
+.ex-files.list .ex-item {
+  flex-direction: row;
+  align-items: center;
+  width: 190px;
+  height: 22px;
+  padding: 0 4px;
+  text-align: left;
+  box-sizing: border-box;
 }
-.ex-item.folder svg {
+
+.ex-files.list .ex-label {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.folder svg {
   fill: #f7d56e;
   stroke: #b8860b;
 }
-.ex-item.text svg {
+.text svg {
   fill: #fff;
   stroke: #3b5bdb;
 }
-.ex-item.image svg {
+.image svg {
   stroke: #2b8a3e;
 }
-.ex-item.unknown svg {
+.unknown svg {
   stroke: #666;
 }
 
@@ -121,12 +150,19 @@
   overflow-wrap: anywhere;
 }
 
-.ex-item.selected .ex-label {
+.selected .ex-label {
   color: #fff;
   background: #316ac5;
 }
-.ex-item.selected svg {
+.ex-item.selected svg,
+.ex-row.selected svg {
   opacity: 0.7;
+}
+
+.cut svg,
+.cut,
+.ex-label {
+  opacity: 0.45;
 }
 
 .ex-rename {
@@ -135,6 +171,9 @@
   font: inherit;
   text-align: center;
   border: 1px solid #7f9db9;
+}
+.ex-row .ex-rename {
+  text-align: left;
 }
 
 .ex-status {
@@ -145,4 +184,62 @@
 }
 .ex-status.error {
   color: #b00020;
+}
+
+.ex-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.ex-table th {
+  position: sticky;
+  top: 0;
+  padding: 3px 8px;
+  text-align: left;
+  font-weight: normal;
+  white-space: nowrap;
+  cursor: default;
+  user-select: none;
+  background: linear-gradient(180deg, #fff 0%, #ece9d8 100%);
+  border-bottom: 1px solid #aca899;
+  border-right: 1px solid #d6d2c2;
+}
+
+.ex-table th:hover {
+  background: #f3f1e6;
+}
+.ex table td {
+  padding: 2px 88px;
+  white-space: nowrap;
+  user-select: none;
+}
+.ex-table .ex-name {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.ex-table .ex-num {
+  text-align: right;
+}
+
+.ex-row.selected td {
+  color: #fff;
+  background: #316ac5;
+}
+.ex-row.selected .ex-label {
+  background: none;
+}
+
+.ex-props {
+  border-collapse: collapse;
+}
+.ex-props th {
+  padding: 2px 10px 2px 0;
+  text-align: right;
+  font-weight: normal;
+  color: #444;
+  vertical-align: top;
+}
+.ex-props td {
+  padding: 2px 0;
 }

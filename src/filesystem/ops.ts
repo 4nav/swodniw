@@ -184,3 +184,25 @@ export function copy(root: FolderNode, from: string[], to: string[]): Edited {
     dst.parent.modified = Date.now();
   });
 }
+
+export type SearchHit = { dir: string[]; node: FSNode };
+
+export function search(
+  root: FolderNode,
+  from: string[],
+  query: string,
+): SearchHit[] {
+  const start = getNode(root, from);
+  const q = query.trim().toLowerCase();
+  if (!start || !isFolder(start) || !q) return [];
+
+  const hits: SearchHit[] = [];
+  const recurse = (folder: FolderNode, dir: string[]) => {
+    for (const child of Object.values(folder.children)) {
+      if (child.name.toLowerCase().includes(q)) hits.push({ dir, node: child });
+      if (isFolder(child)) recurse(child, [...dir, child.name]);
+    }
+  };
+  recurse(start, from);
+  return hits;
+}

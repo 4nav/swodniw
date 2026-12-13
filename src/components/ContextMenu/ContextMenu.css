@@ -1,0 +1,46 @@
+.ctx-menu {
+  position: fixed;
+  z-index: 1e5;
+  min-width: 170px;
+  padding: 2px;
+  font:
+    11px Tahoma,
+    sans-serif;
+  background: #fff;
+  border: 1px solid #aca899;
+  box-shadow: 2px 2px 3px rgba(0, 0, 0, 0.3);
+}
+.ctx-menu hr {
+  margin: 3px 2px;
+  border: none;
+  border-top: 1px solid #d6d2c2;
+}
+
+.ctx-item {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 4px 24px 4px 4px;
+  font: inherit;
+  text-align: left;
+  color: #000;
+  cursor: default;
+  background: none;
+  border: none;
+}
+
+.ctx-item.bold {
+  font-weight: bold;
+}
+.ctx-item:hover:not(:disabled) {
+  color: #fff;
+  background: #316ac5;
+}
+.ctx-item:disabled {
+  color: #aca899;
+}
+.ctx-check {
+  width: 18px;
+  flex: none;
+  text-align: center;
+}
