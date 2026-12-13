@@ -1,0 +1,148 @@
+.explorer {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  font:
+    11px Tahoma,
+    sans-serif;
+  outline: none;
+}
+
+.ex-toolbar,
+.ex-address {
+  display: flex;
+  align-items: center;
+  background: #ece9d8;
+  border-bottom: 1px solid #aca899;
+}
+.ex-toolbar {
+  gap: 2px;
+  padding: 3px 4px;
+}
+.ex-toolbar button {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 6px;
+  font: inherit;
+  color: #000;
+  cursor: default;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 3px;
+}
+
+.ex-toolbar button:hover:not(:disabled) {
+  background: linear-gradient(180deg, #fff 0%, #ece9d8 100%);
+  border-color: #b9b4a0;
+}
+
+.ex-toolbar button:disabled {
+  opacity: 0.4;
+}
+
+.ex-sep {
+  width: 1px;
+  height: 18px;
+  margin: 0 4px;
+  background: #aca899;
+}
+
+.ex-address {
+  gap: 6px;
+  padding: 3px 6px;
+}
+.ex-address label {
+  color: #444;
+}
+.ex-address input {
+  flex: 1;
+  padding: 2px 4px;
+  font: inherit;
+  background: #fff;
+  border: 1px solid #7f9db9;
+}
+
+.ex-address input.bad {
+  background: #fff0f0;
+  border-color: #c00;
+}
+
+.ex-files {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 84px);
+  grid-auto-rows: min-content;
+  align-content: start;
+  gap: 6px;
+  padding: 8px;
+}
+
+.ex-empty {
+  grid-column: 1/-1;
+  margin: 8px;
+  color: #666;
+}
+
+.ex-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 2px;
+  text-align: center;
+  user-select: none;
+}
+
+.ex-item svg {
+  flex: none;
+}
+.ex-item.folder svg {
+  fill: #f7d56e;
+  stroke: #b8860b;
+}
+.ex-item.text svg {
+  fill: #fff;
+  stroke: #3b5bdb;
+}
+.ex-item.image svg {
+  stroke: #2b8a3e;
+}
+.ex-item.unknown svg {
+  stroke: #666;
+}
+
+.ex-label {
+  max-width: 100%;
+  padding: 1px 2px;
+  overflow-wrap: anywhere;
+}
+
+.ex-item.selected .ex-label {
+  color: #fff;
+  background: #316ac5;
+}
+.ex-item.selected svg {
+  opacity: 0.7;
+}
+
+.ex-rename {
+  width: 100%;
+  box-sizing: border-box;
+  font: inherit;
+  text-align: center;
+  border: 1px solid #7f9db9;
+}
+
+.ex-status {
+  padding: 3px 8px;
+  color: #333;
+  background: #ece9d8;
+  border-top: 1px solid #aca899;
+}
+.ex-status.error {
+  color: #b00020;
+}

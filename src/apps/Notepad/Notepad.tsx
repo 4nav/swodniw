@@ -112,11 +112,10 @@ export default function Notepad({ win }: { win: WindowState }) {
 
         <div className="np-menu-wrap">
           <button
-            className={`np-menu-btn${menu === "format" ? "open" : ""}`}
+            className={`np-menu-btn${menu === "format" ? " open" : ""}`}
             onClick={() => setMenu(menu === "format" ? null : "format")}
           >
-            {" "}
-            Format{" "}
+            Format
           </button>
 
           {menu === "format" && (
@@ -145,6 +144,7 @@ export default function Notepad({ win }: { win: WindowState }) {
             <div className="np-dialog-body">
               <label>File Path:</label>
               <input
+                className="np-dialog-input"
                 autoFocus
                 value={saveAs.value}
                 onChange={(e) => setSaveAs({ value: e.target.value })}

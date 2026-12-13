@@ -53,6 +53,7 @@ function Menu() {
 
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && closeMenu();
     document.addEventListener("pointerdown", onDown);
+    document.addEventListener("keydown", onKey);
     return () => {
       document.removeEventListener("pointerdown", onDown);
       document.removeEventListener("keydown", onKey);
@@ -80,7 +81,7 @@ function Menu() {
             );
           })}
 
-          <div className="sm-space" />
+          <div className="sm-spacer" />
 
           <button
             className="sm-item sm-all"
