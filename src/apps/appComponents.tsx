@@ -3,6 +3,7 @@ import type { AppId, WindowState } from "../store/desktopStore";
 import { appMeta } from "./registry";
 import Notepad from "./Notepad/Notepad";
 import Explorer from "./Explorer/Explorer";
+import Terminal from "./Terminal/Terminal";
 
 type AppProps = { win: WindowState };
 
@@ -15,6 +16,7 @@ function temp({ win }: AppProps) {
 const appComponents: Partial<Record<AppId, ComponentType<AppProps>>> = {
   notepad: Notepad,
   explorer: Explorer,
+  terminal: Terminal,
 };
 
 export const getAppComponent = (id: AppId) => appComponents[id] ?? temp;

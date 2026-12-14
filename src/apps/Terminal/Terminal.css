@@ -1,0 +1,50 @@
+.terminal {
+  box-sizing: border-box;
+  height: 100%;
+  padding: 4px 6px;
+  overflow-y: auto;
+  color: #c0c0c0;
+  cursor: text;
+  background: #000;
+  font:
+    13px "Lucida Console",
+    Consolas,
+    monospace;
+}
+.tm-line {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.tm-dir {
+  color: #6cb6ff;
+  font-weight: bold;
+}
+.tm-image {
+  color: #7ee787;
+}
+.tm-error {
+  color: #ff6b6b;
+}
+.tm-dim {
+  color: #808080;
+}
+
+.tm-input-row {
+  display: flex;
+}
+.tm-prompt {
+  flex: none;
+  white-space: pre;
+}
+.tm-input-row input {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  color: #fff;
+  caret-color: #c0c0c0;
+  background: none;
+  border: none;
+  outline: none;
+  font: inherit;
+}
