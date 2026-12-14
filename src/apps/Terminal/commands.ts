@@ -308,7 +308,8 @@ const commands: Record<string, Handler> = {
 const COMMAND_NAMES = Object.keys(commands);
 
 export function runCommand(input: string, cwd: string[]): RunResult {
-  const tokens = tokenize(input);
+  const normalized = input.replace(/^(\s*cd)(?=[.\\/])/i, "$1 ");
+  const tokens = tokenize(normalized);
   if (tokens.length === 0) return out();
 
   const name = tokens[0].text.toLowerCase();
