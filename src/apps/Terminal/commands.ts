@@ -50,7 +50,7 @@ function tokenize(input: string): Token[] {
       if (input[i + 1] === ">") {
         tokens.push({ text: ">>", op: true });
         i++;
-      } else tokens.push({ text: ">>", op: true });
+      } else tokens.push({ text: ">", op: true });
     } else {
       cur += ch;
       started = true;
@@ -79,7 +79,7 @@ const clsFor = (n: FSNode): Span["cls"] => {
 };
 
 const formatDate = (t: number) =>
-  new Date(t).toLocaleDateString([], {
+  new Date(t).toLocaleString([], {
     dateStyle: "short",
     timeStyle: "short",
   });
@@ -106,7 +106,7 @@ type Handler = (args: Token[], cwd: string[], root: FolderNode) => RunResult;
 const HELP: [string, string][] = [
   ["help", "List available commands"],
   ["ls, dir [path]", "List directory contents"],
-  ["cs [path]", "Change directory"],
+  ["cd [path]", "Change directory"],
   ["pwd", "Show current directory"],
   ["mkdir <path>...", "Create directories"],
   ["touch <path>...", "Create empty files"],
@@ -160,7 +160,10 @@ const dir: Handler = (args, cwd, root) => {
       dirs++;
     }
     const col = isFolder(n) ? "<DIR>".padEnd(10) : String(sz).padStart(10);
-    lines.push([{ text: `${formatDate(n.modified).padEnd(20)}` }]);
+    lines.push([
+      { text: `${formatDate(n.modified).padEnd(20)}${col}  ` },
+      { text: n.name, cls: clsFor(n) },
+    ]);
   }
   lines.push(
     ln(

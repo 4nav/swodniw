@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { useDesktop, type WindowState } from "../../store/desktopStore";
 import { useFS } from "../../store/fsStore";
 import {
   complete,
@@ -16,7 +17,7 @@ const BANNER: Line[] = [
   [{ text: "" }],
 ];
 
-export default function Terminal() {
+export default function Terminal({ win }: { win: WindowState }) {
   const root = useFS((s) => s.root);
   const [lines, setLines] = useState<Line[]>(BANNER);
   const [rawCwd, setCwd] = useState<string[]>([]);
@@ -27,6 +28,7 @@ export default function Terminal() {
   const draft = useRef("");
   const screen = useRef<HTMLDivElement>(null);
   const inputEl = useRef<HTMLInputElement>(null);
+  const focused = useDesktop((s) => s.focusedId === win.id) && !win.minimized;
 
   const cwd = existingPrefix(root, rawCwd);
   const prompt = promptFor(cwd);
@@ -35,7 +37,27 @@ export default function Terminal() {
     const el = screen.current;
     if (el) el.scrollTop = el.scrollHeight;
   }, [lines, input]);
+  // Tab only reaches our handler while the input has focus. Otherwise the browser walks
+  // focus to the next button (the taskbar). So pull focus back to the prompt whenever
+  // this window gets focus (open, restore, taskbar click)...
+  useEffect(() => {
+    if (!focused) return;
+    const t = setTimeout(() => inputEl.current?.focus(), 0); // after the click's own focus handling
+    return () => clearTimeout(t);
+  }, [focused]);
 
+  // ...and after any click inside the window (title bar, borders), unless text is selected.
+  useEffect(() => {
+    const frame = screen.current?.closest(".window");
+    if (!frame) return;
+    const refocus = () =>
+      setTimeout(() => {
+        if (frame.classList.contains("minimized")) return;
+        if (!window.getSelection()?.toString()) inputEl.current?.focus();
+      }, 0);
+    frame.addEventListener("pointerup", refocus);
+    return () => frame.removeEventListener("pointerup", refocus);
+  }, []);
   const echoed = (text: string): Line => [{ text: prompt }, { text }];
 
   const submit = () => {
